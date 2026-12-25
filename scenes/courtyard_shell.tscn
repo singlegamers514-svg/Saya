@@ -148,6 +148,30 @@ position = Vector3(4, 1.9, -6)
 material = SubResource("Mat_plaster")
 use_collision = true
 
+[node name="Upper_West_Gallery_Floor" type="CSGBox3D" parent="Architecture"]
+size = Vector3(3, 0.25, 18)
+position = Vector3(-6.5, 4.0, 0)
+material = SubResource("Mat_stone")
+use_collision = true
+
+[node name="Upper_East_Gallery_Floor" type="CSGBox3D" parent="Architecture"]
+size = Vector3(3, 0.25, 18)
+position = Vector3(6.5, 4.0, 0)
+material = SubResource("Mat_stone")
+use_collision = true
+
+[node name="Upper_North_Gallery_Floor" type="CSGBox3D" parent="Architecture"]
+size = Vector3(10, 0.25, 3)
+position = Vector3(0, 4.0, -7.5)
+material = SubResource("Mat_stone")
+use_collision = true
+
+[node name="Upper_Gatehouse_Landing" type="CSGBox3D" parent="Architecture"]
+size = Vector3(4.5, 0.25, 2.0)
+position = Vector3(0, 4.3, 8.0)
+material = SubResource("Mat_stone")
+use_collision = true
+
 [node name="Peek_Markers" type="Node3D" parent="."]
 
 [node name="Peek_North_Jharokha_Center" type="Marker3D" parent="Peek_Markers" groups=["saya_peek_marker"]]
