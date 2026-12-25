@@ -1,0 +1,160 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_plaster"]
+albedo_color = Color(0.29, 0.27, 0.24, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="Mat_stone"]
+albedo_color = Color(0.17, 0.18, 0.19, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_wood"]
+albedo_color = Color(0.10, 0.065, 0.045, 1)
+roughness = 0.82
+
+[node name="Courtyard_Shell" type="Node3D"]
+
+[node name="Architecture" type="Node3D" parent="."]
+
+[node name="Angan_Floor" type="CSGBox3D" parent="Architecture"]
+size = Vector3(10, 0.25, 12)
+position = Vector3(0, -0.125, 0)
+material = SubResource("Mat_stone")
+use_collision = true
+
+[node name="West_Gallery_Floor" type="CSGBox3D" parent="Architecture"]
+size = Vector3(3, 0.25, 18)
+position = Vector3(-6.5, -0.125, 0)
+material = SubResource("Mat_stone")
+use_collision = true
+
+[node name="East_Gallery_Floor" type="CSGBox3D" parent="Architecture"]
+size = Vector3(3, 0.25, 18)
+position = Vector3(6.5, -0.125, 0)
+material = SubResource("Mat_stone")
+use_collision = true
+
+[node name="North_Gallery_Floor" type="CSGBox3D" parent="Architecture"]
+size = Vector3(10, 0.25, 3)
+position = Vector3(0, -0.125, -7.5)
+material = SubResource("Mat_stone")
+use_collision = true
+
+[node name="North_Back_Wall" type="CSGBox3D" parent="Architecture"]
+size = Vector3(16, 5.5, 0.5)
+position = Vector3(0, 2.75, -8.75)
+material = SubResource("Mat_plaster")
+use_collision = true
+
+[node name="West_Outer_Wall" type="CSGBox3D" parent="Architecture"]
+size = Vector3(0.5, 5.5, 18)
+position = Vector3(-7.75, 2.75, 0)
+material = SubResource("Mat_plaster")
+use_collision = true
+
+[node name="East_Outer_Wall" type="CSGBox3D" parent="Architecture"]
+size = Vector3(0.5, 5.5, 18)
+position = Vector3(7.75, 2.75, 0)
+material = SubResource("Mat_plaster")
+use_collision = true
+
+[node name="South_Gate_Left" type="CSGBox3D" parent="Architecture"]
+size = Vector3(5.75, 4.6, 0.6)
+position = Vector3(-5.125, 2.3, 8.7)
+material = SubResource("Mat_plaster")
+use_collision = true
+
+[node name="South_Gate_Right" type="CSGBox3D" parent="Architecture"]
+size = Vector3(5.75, 4.6, 0.6)
+position = Vector3(5.125, 2.3, 8.7)
+material = SubResource("Mat_plaster")
+use_collision = true
+
+[node name="South_Gate_Lintel" type="CSGBox3D" parent="Architecture"]
+size = Vector3(4.5, 0.65, 0.8)
+position = Vector3(0, 4.35, 8.65)
+material = SubResource("Mat_plaster")
+use_collision = true
+
+[node name="North_Deorhi_Door" type="CSGBox3D" parent="Architecture"]
+size = Vector3(2.6, 3.2, 0.18)
+position = Vector3(0, 1.6, -8.42)
+material = SubResource("Mat_wood")
+use_collision = true
+
+[node name="Tulasi_Blockout" type="CSGBox3D" parent="Architecture"]
+size = Vector3(1.4, 1.1, 1.4)
+position = Vector3(0, 0.55, 0)
+material = SubResource("Mat_plaster")
+use_collision = true
+
+[node name="West_Pillar_1" type="CSGBox3D" parent="Architecture"]
+size = Vector3(0.55, 3.8, 0.55)
+position = Vector3(-5, 1.9, -6)
+material = SubResource("Mat_plaster")
+use_collision = true
+
+[node name="West_Pillar_2" type="CSGBox3D" parent="Architecture"]
+size = Vector3(0.55, 3.8, 0.55)
+position = Vector3(-5, 1.9, 0)
+material = SubResource("Mat_plaster")
+use_collision = true
+
+[node name="West_Pillar_3" type="CSGBox3D" parent="Architecture"]
+size = Vector3(0.55, 3.8, 0.55)
+position = Vector3(-5, 1.9, 6)
+material = SubResource("Mat_plaster")
+use_collision = true
+
+[node name="East_Pillar_1" type="CSGBox3D" parent="Architecture"]
+size = Vector3(0.55, 3.8, 0.55)
+position = Vector3(5, 1.9, -6)
+material = SubResource("Mat_plaster")
+use_collision = true
+
+[node name="East_Pillar_2" type="CSGBox3D" parent="Architecture"]
+size = Vector3(0.55, 3.8, 0.55)
+position = Vector3(5, 1.9, 0)
+material = SubResource("Mat_plaster")
+use_collision = true
+
+[node name="East_Pillar_3" type="CSGBox3D" parent="Architecture"]
+size = Vector3(0.55, 3.8, 0.55)
+position = Vector3(5, 1.9, 6)
+material = SubResource("Mat_plaster")
+use_collision = true
+
+[node name="North_Pillar_West" type="CSGBox3D" parent="Architecture"]
+size = Vector3(0.55, 3.8, 0.55)
+position = Vector3(-4, 1.9, -6)
+material = SubResource("Mat_plaster")
+use_collision = true
+
+[node name="North_Pillar_East" type="CSGBox3D" parent="Architecture"]
+size = Vector3(0.55, 3.8, 0.55)
+position = Vector3(4, 1.9, -6)
+material = SubResource("Mat_plaster")
+use_collision = true
+
+[node name="Peek_Markers" type="Node3D" parent="."]
+
+[node name="Peek_North_Jharokha_Center" type="Marker3D" parent="Peek_Markers"]
+position = Vector3(0, 4.2, -7.8)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Peek_West_Gallery_South" type="Marker3D" parent="Peek_Markers"]
+position = Vector3(-6.8, 4.2, 3.2)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Peek_West_Gallery_North" type="Marker3D" parent="Peek_Markers"]
+position = Vector3(-6.8, 4.2, -3.5)
+rotation_degrees = Vector3(0, 110, 0)
+
+[node name="Peek_East_Gallery_Center" type="Marker3D" parent="Peek_Markers"]
+position = Vector3(6.8, 4.2, 0)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Peek_Gatehouse_Upper_Arch" type="Marker3D" parent="Peek_Markers"]
+position = Vector3(0, 4.5, 8.2)
+rotation_degrees = Vector3(0, 180, 0)
+
