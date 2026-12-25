@@ -10,13 +10,14 @@ extends Node3D
 @onready var camera: Camera3D = player.get_node("Camera3D") as Camera3D
 
 var marker_visuals: Dictionary = {}
+var marker_tweens: Dictionary = {}
 var active_marker: Marker3D
-var transition_tween: Tween
 var chime_player: AudioStreamPlayer3D
 
 func _ready() -> void:
 	chime_player = AudioStreamPlayer3D.new()
 	chime_player.name = "PayalChime"
+	chime_player.set_script(load("res://scripts/saya_payal_chime.gd"))
 	add_child(chime_player)
 	for marker in get_tree().get_nodes_in_group("saya_peek_marker"):
 		if marker is Marker3D:
@@ -36,7 +37,7 @@ func _process(_delta: float) -> void:
 	if active_marker:
 		_fade_marker(active_marker, false)
 		chime_player.global_position = active_marker.global_position
-		chime_player.play_chime()
+		chime_player.call("play_chime")
 
 func _find_looked_at_marker() -> Marker3D:
 	var best_marker: Marker3D
@@ -60,7 +61,7 @@ func _find_looked_at_marker() -> Marker3D:
 		query.exclude = [player.get_rid()]
 		query.collide_with_areas = true
 		var hit := space_state.intersect_ray(query)
-		if not hit.is_empty() and hit.collider != marker:
+		if not hit.is_empty():
 			continue
 		best_dot = alignment
 		best_marker = marker
@@ -70,15 +71,16 @@ func _fade_marker(marker: Marker3D, hide_visual: bool) -> void:
 	var visual := marker_visuals.get(marker) as Node3D
 	if not visual:
 		return
-	if transition_tween and transition_tween.is_running():
-		transition_tween.kill()
-	var material_visual := visual
-	var current_amount := _get_visual_amount(material_visual)
+	var previous_tween := marker_tweens.get(marker) as Tween
+	if previous_tween and previous_tween.is_running():
+		previous_tween.kill()
+	var current_amount := _get_visual_amount(visual)
 	var target_amount := 1.0 if hide_visual else 0.0
-	transition_tween = create_tween()
-	transition_tween.tween_method(
+	var tween := create_tween()
+	marker_tweens[marker] = tween
+	tween.tween_method(
 		func(value: float) -> void:
-			_set_visual_amount(material_visual, value),
+			_set_visual_amount(visual, value),
 		current_amount,
 		target_amount,
 		fade_duration if hide_visual else reveal_duration
