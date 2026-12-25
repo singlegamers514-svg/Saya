@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/courtyard_shell.tscn" id="2_shell"]
 [ext_resource type="PackedScene" path="res://scenes/courtyard_props.tscn" id="3_props"]
 [ext_resource type="PackedScene" path="res://scenes/courtyard_lighting.tscn" id="4_lighting"]
+[ext_resource type="Script" path="res://scripts/saya_peek_controller.gd" id="5_saya_peek"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_player"]
 radius = 0.35
@@ -28,3 +29,6 @@ shape = SubResource("Capsule_player")
 position = Vector3(0, 0.75, 0)
 current = true
 fov = 74.0
+
+[node name="SayaPeekController" type="Node3D" parent="Player"]
+script = ExtResource("5_saya_peek")
