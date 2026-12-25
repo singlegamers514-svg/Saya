@@ -1,0 +1,56 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+
+[sub_resource type="Environment" id="Environment_world"]
+background_mode = 1
+background_color = Color(0.012, 0.016, 0.025, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.24, 0.28, 0.34, 1)
+ambient_light_energy = 0.35
+
+[sub_resource type="BoxShape3D" id="BoxShape_floor"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="CapsuleShape3D" id="Capsule_player"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Material_floor"]
+albedo_color = Color(0.12, 0.13, 0.14, 1)
+roughness = 1.0
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_world")
+
+[node name="MoonLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.75, -0.55, 0)
+light_color = Color(0.55, 0.62, 0.78, 1)
+light_energy = 0.35
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = BoxMesh.new()
+material_override = SubResource("Material_floor")
+position = Vector3(0, -0.5, 0)
+scale = Vector3(15, 0.5, 15)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape_floor")
+position = Vector3(0, -0.5, 0)
+
+[node name="Player" type="CharacterBody3D" parent="."]
+script = ExtResource("1_player")
+position = Vector3(0, 1, 5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("Capsule_player")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+position = Vector3(0, 0.55, 0)
+current = true
+fov = 78.0
