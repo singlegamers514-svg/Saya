@@ -18,4 +18,4 @@ Aditya travels to an isolated haveli to find his missing sister, a detective. Th
 - Do not edit the same files simultaneously; review changes before merging into `main`.
 
 ## Current status
-The first courtyard greybox is now committed as modular scenes: `courtyard_shell.tscn`, `courtyard_props.tscn`, and `courtyard_lighting.tscn`, assembled by `main.tscn`. This is an early blockout using primitive CSG geometry, not final art. Godot editor validation and Android device testing are still pending.
+The courtyard greybox now has a south floor and closed gate, movement/interact Input Map actions, desktop mouse look, and a basic Android touch joystick/look/interact HUD. Scene resource counts and camera height were corrected. This remains a primitive CSG blockout; Godot editor/headless re-validation and physical Android device testing are still pending. Android export presets and final texture compression settings are not yet configured.
