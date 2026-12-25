@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/saya_peek_visual.gd" id="2_script"]
 
 [sub_resource type="ShaderMaterial" id="SayaShadowMaterial"]
+resource_local_to_scene = true
 shader = ExtResource("1_shader")
 shader_parameter/dissolve_amount = 1.0
 shader_parameter/shadow_tint = Color(0.018, 0.025, 0.04, 1)
