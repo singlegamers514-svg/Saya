@@ -18,4 +18,4 @@ Aditya travels to an isolated haveli to find his missing sister, a detective. Th
 - Do not edit the same files simultaneously; review changes before merging into `main`.
 
 ## Current status
-Project setup is in progress. The first playable prototype will focus on the haveli courtyard, first-person movement, mobile controls, and atmospheric lighting.
+The first courtyard greybox is now committed as modular scenes: `courtyard_shell.tscn`, `courtyard_props.tscn`, and `courtyard_lighting.tscn`, assembled by `main.tscn`. This is an early blockout using primitive CSG geometry, not final art. Godot editor validation and Android device testing are still pending.
