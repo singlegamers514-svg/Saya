@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Shader" path="res://shaders/saya_dissolve.gdshader" id="1_shader"]
+[ext_resource type="Script" path="res://scripts/saya_peek_visual.gd" id="2_script"]
 
 [sub_resource type="ShaderMaterial" id="SayaShadowMaterial"]
 shader = ExtResource("1_shader")
@@ -14,7 +15,14 @@ height = 1.55
 radial_segments = 8
 rings = 4
 
+[sub_resource type="SphereMesh" id="SayaHeadMesh"]
+radius = 0.24
+height = 0.48
+radial_segments = 8
+rings = 4
+
 [node name="SayaPeekVisual" type="Node3D"]
+script = ExtResource("2_script")
 
 [node name="Body" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.95, 0)
@@ -23,6 +31,5 @@ material_override = SubResource("SayaShadowMaterial")
 
 [node name="Head" type="MeshInstance3D" parent="."]
 position = Vector3(0, 1.9, 0)
-scale = Vector3(0.34, 0.42, 0.34)
-mesh = SphereMesh.new()
+mesh = SubResource("SayaHeadMesh")
 material_override = SubResource("SayaShadowMaterial")
