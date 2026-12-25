@@ -1,15 +1,9 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/courtyard_shell.tscn" id="2_shell"]
 [ext_resource type="PackedScene" path="res://scenes/courtyard_props.tscn" id="3_props"]
-
-[sub_resource type="Environment" id="Environment_world"]
-background_mode = 1
-background_color = Color(0.012, 0.016, 0.025, 1)
-ambient_light_source = 3
-ambient_light_color = Color(0.24, 0.28, 0.34, 1)
-ambient_light_energy = 0.35
+[ext_resource type="PackedScene" path="res://scenes/courtyard_lighting.tscn" id="4_lighting"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_player"]
 radius = 0.35
@@ -17,14 +11,7 @@ height = 1.8
 
 [node name="Main" type="Node3D"]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_world")
-
-[node name="MoonLight" type="DirectionalLight3D" parent="."]
-rotation = Vector3(-0.75, -0.55, 0)
-light_color = Color(0.66, 0.75, 0.88, 1)
-light_energy = 0.55
-shadow_enabled = true
+[node name="Courtyard_Lighting" parent="." instance=ExtResource("4_lighting")]
 
 [node name="Courtyard_Shell" parent="." instance=ExtResource("2_shell")]
 
