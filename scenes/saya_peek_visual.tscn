@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://shaders/saya_dissolve.gdshader" id="1_shader"]
+
+[sub_resource type="ShaderMaterial" id="SayaShadowMaterial"]
+shader = ExtResource("1_shader")
+shader_parameter/dissolve_amount = 1.0
+shader_parameter/shadow_tint = Color(0.018, 0.025, 0.04, 1)
+shader_parameter/edge_glow = 0.22
+
+[sub_resource type="CapsuleMesh" id="SayaBodyMesh"]
+radius = 0.32
+height = 1.55
+radial_segments = 8
+rings = 4
+
+[node name="SayaPeekVisual" type="Node3D"]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.95, 0)
+mesh = SubResource("SayaBodyMesh")
+material_override = SubResource("SayaShadowMaterial")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.9, 0)
+scale = Vector3(0.34, 0.42, 0.34)
+mesh = SphereMesh.new()
+material_override = SubResource("SayaShadowMaterial")
