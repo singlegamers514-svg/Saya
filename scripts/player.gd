@@ -37,7 +37,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_apply_look(event.relative, mouse_sensitivity)
 
 func _handle_screen_touch(event: InputEventScreenTouch) -> void:
-	var view_size := get_viewport_rect().size
+	var view_size: Vector2 = get_viewport_rect().size
 	if event.pressed:
 		if event.position.x < view_size.x * 0.42 and move_touch_index == -1:
 			move_touch_index = event.index
