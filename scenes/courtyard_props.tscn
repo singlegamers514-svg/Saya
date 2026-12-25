@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_prop_stone"]
+albedo_color = Color(0.22, 0.20, 0.17, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_prop_brass"]
+albedo_color = Color(0.32, 0.19, 0.07, 1)
+metallic = 0.55
+roughness = 0.72
+
+[node name="Courtyard_Props" type="Node3D"]
+
+[node name="Landmarks" type="Node3D" parent="."]
+
+[node name="Survey_Marker_Property" type="CSGBox3D" parent="Landmarks"]
+size = Vector3(0.32, 0.55, 0.32)
+position = Vector3(-3.8, 0.275, 4.6)
+material = SubResource("Mat_prop_stone")
+use_collision = true
+
+[node name="Tulasi_Dead_Stem_Blockout" type="CSGBox3D" parent="Landmarks"]
+size = Vector3(0.06, 0.7, 0.06)
+position = Vector3(0.08, 1.45, 0.03)
+material = SubResource("Mat_prop_stone")
+
+[node name="Entry_Lantern_Blockout" type="CSGBox3D" parent="."]
+size = Vector3(0.24, 0.36, 0.24)
+position = Vector3(2.2, 0.18, 7.2)
+material = SubResource("Mat_prop_brass")
+metadata/acoustic_surface = "METAL_BRASS"
+
+[node name="East_Wing_Barricade" type="CSGBox3D" parent="."]
+size = Vector3(1.2, 2.3, 0.1)
+position = Vector3(6.35, 1.15, 0.0)
+material = SubResource("Mat_prop_brass")
+use_collision = true
+metadata/acoustic_surface = "METAL_BRASS"
