@@ -150,23 +150,22 @@ use_collision = true
 
 [node name="Peek_Markers" type="Node3D" parent="."]
 
-[node name="Peek_North_Jharokha_Center" type="Marker3D" parent="Peek_Markers"]
+[node name="Peek_North_Jharokha_Center" type="Marker3D" parent="Peek_Markers" groups=["saya_peek_marker"]]
 position = Vector3(0, 4.2, -7.8)
 rotation_degrees = Vector3(0, 180, 0)
 
-[node name="Peek_West_Gallery_South" type="Marker3D" parent="Peek_Markers"]
+[node name="Peek_West_Gallery_South" type="Marker3D" parent="Peek_Markers" groups=["saya_peek_marker"]]
 position = Vector3(-6.8, 4.2, 3.2)
 rotation_degrees = Vector3(0, -90, 0)
 
-[node name="Peek_West_Gallery_North" type="Marker3D" parent="Peek_Markers"]
+[node name="Peek_West_Gallery_North" type="Marker3D" parent="Peek_Markers" groups=["saya_peek_marker"]]
 position = Vector3(-6.8, 4.2, -3.5)
 rotation_degrees = Vector3(0, -70, 0)
 
-[node name="Peek_East_Gallery_Center" type="Marker3D" parent="Peek_Markers"]
+[node name="Peek_East_Gallery_Center" type="Marker3D" parent="Peek_Markers" groups=["saya_peek_marker"]]
 position = Vector3(6.8, 4.2, 0)
 rotation_degrees = Vector3(0, 90, 0)
 
-[node name="Peek_Gatehouse_Upper_Arch" type="Marker3D" parent="Peek_Markers"]
+[node name="Peek_Gatehouse_Upper_Arch" type="Marker3D" parent="Peek_Markers" groups=["saya_peek_marker"]]
 position = Vector3(0, 4.5, 8.2)
 rotation_degrees = Vector3(0, 0, 0)
-
