@@ -4,7 +4,7 @@ extends Node3D
 @export var reveal_duration: float = 0.5
 @export var fade_duration: float = 0.55
 @export var max_peek_distance: float = 18.0
-@export_range(1.0, 30.0, 0.5) var look_angle_degrees: float = 11.0
+@export_range(1.0, 30.0, 0.5) var look_angle_degrees: float = 17.0
 
 @onready var player: CharacterBody3D = get_parent() as CharacterBody3D
 @onready var camera: Camera3D = player.get_node("Camera3D") as Camera3D
