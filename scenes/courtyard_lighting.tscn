@@ -10,6 +10,10 @@ tonemap_mode = 2
 adjustment_enabled = true
 adjustment_contrast = 1.12
 adjustment_saturation = 0.72
+fog_enabled = true
+fog_light_color = Color(0.10, 0.13, 0.18, 1)
+fog_density = 0.012
+fog_sun_scatter = 0.12
 
 [node name="Courtyard_Lighting" type="Node3D"]
 
@@ -22,3 +26,12 @@ light_color = Color(0.66, 0.75, 0.88, 1)
 light_energy = 0.55
 shadow_enabled = true
 shadow_bias = 0.04
+
+[node name="Entry_Lantern_Glow" type="OmniLight3D" parent="."]
+position = Vector3(2.2, 2.35, 7.2)
+light_color = Color(1, 0.58, 0.29, 1)
+light_energy = 1.25
+omni_range = 8.0
+omni_attenuation = 1.35
+shadow_enabled = true
+shadow_bias = 0.08
