@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/courtyard_props.tscn" id="3_props"]
 [ext_resource type="PackedScene" path="res://scenes/courtyard_lighting.tscn" id="4_lighting"]
 [ext_resource type="Script" path="res://scripts/saya_peek_controller.gd" id="5_saya_peek"]
+[ext_resource type="Script" path="res://scripts/haveli_asset_loader.gd" id="6_haveli_loader"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule_player"]
 radius = 0.35
@@ -17,6 +18,9 @@ height = 1.8
 [node name="Courtyard_Shell" parent="." instance=ExtResource("2_shell")]
 
 [node name="Courtyard_Props" parent="." instance=ExtResource("3_props")]
+
+[node name="HaveliAsset" type="Node3D" parent="."]
+script = ExtResource("6_haveli_loader")
 
 [node name="Player" type="CharacterBody3D" parent="."]
 script = ExtResource("1_player")
